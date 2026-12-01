@@ -6,7 +6,7 @@
 
 ## Быстрый старт без Kaggle
 
-Из корня проекта в PowerShell:
+Выполните команды в PowerShell из корня проекта.
 
 ```powershell
 py -3.14 -m venv .venv
@@ -156,14 +156,14 @@ ROC-AUC оценивает порядок скоров. Average Precision пок
 
 ## REST API
 
-Для запуска на синтетическом комплекте после быстрого старта:
+Эти команды запускают API на синтетическом комплекте из быстрого старта.
 
 ```powershell
 $env:FRAUD_MODELS_DIR = (Resolve-Path models/demo/bundle).Path
 .\.venv\Scripts\python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Для IEEE-CIS укажите `models/complete`. FastAPI загружает состояние и выбранные модели один раз при старте. По умолчанию используется `auto`; для явного выбора задайте `FRAUD_MODEL`, например `xgboost`.
+Для IEEE-CIS укажите `models/complete`. FastAPI загружает состояние и выбранные модели один раз при старте. По умолчанию используется `auto`. Для явного выбора задайте `FRAUD_MODEL`, например `xgboost`.
 
 | Метод и маршрут | Назначение |
 | --- | --- |
@@ -173,7 +173,7 @@ $env:FRAUD_MODELS_DIR = (Resolve-Path models/demo/bundle).Path
 | `GET /health` | Готовность сервиса и имя модели |
 | `GET /metrics` | Счётчики по HTTP-статусам, время обработки и количество транзакций в формате Prometheus |
 
-Во втором терминале отправьте одну транзакцию или готовый запрос из демо:
+Во втором терминале можно отправить одну транзакцию или готовый запрос из демо.
 
 ```powershell
 $one = @{
@@ -194,7 +194,7 @@ Invoke-RestMethod http://127.0.0.1:8000/predict/batch -Method Post -ContentType 
 
 ## Docker
 
-Соберите образ и подключите готовый комплект в режиме чтения:
+Следующие команды собирают образ и запускают контейнер с комплектом моделей, подключённым в режиме чтения.
 
 ```powershell
 docker build -t fraud-detection-from-scratch:local .
